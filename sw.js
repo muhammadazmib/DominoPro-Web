@@ -1,0 +1,1 @@
+self.addEventListener('install',e=>e.waitUntil(caches.open('domino-v1').then(c=>c.addAll(['./','./index.html','./manifest.json','./icon.svg']))));self.addEventListener('fetch',e=>{if(e.request.method==='GET')e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)))});
